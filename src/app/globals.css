@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:    #05080f;
+  --bg1:   #090e1a;
+  --bg2:   #0d1525;
+  --bg3:   #111c30;
+  --line:  #1a2840;
+  --line2: #243452;
+  --txt:   #c8d8f0;
+  --txt2:  #6888aa;
+  --txt3:  #3a5070;
+  --acc:   #00c8ff;
+  --acc2:  #0088cc;
+  --grn:   #00e676;
+  --grn2:  #00994d;
+  --red:   #ff3b3b;
+  --red2:  #aa1111;
+  --yel:   #ffd600;
+  --pur:   #9c6bff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar         { width: 3px; }
+::-webkit-scrollbar-track   { background: var(--bg); }
+::-webkit-scrollbar-thumb   { background: var(--line2); border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px #00c8ff30; }
+  50%       { box-shadow: 0 0 24px #00c8ff60; }
+}
+
+.fade-up    { animation: fadeUp    0.45s ease both; }
+.blink      { animation: blink     1.6s  ease-in-out infinite; }
+.glow-pulse { animation: glowPulse 2.5s  ease-in-out infinite; }
+
+.ai-cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--acc);
+  vertical-align: middle;
+  animation: blink 0.8s step-end infinite;
+}
